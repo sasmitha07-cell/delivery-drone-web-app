@@ -1,0 +1,15 @@
+{
+  "name": "SkyKart Drone Delivery",
+  "short_name": "SkyKart",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5822ff",
+  "icons": [
+    {
+      "src": "assets/p-phone.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

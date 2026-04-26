@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SkyKart AI Operations</title>
+  <meta name="description" content="SkyKart AI Drone Delivery Dashboard. Monitor your orders and manage your drone fleet settings.">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    :root {
+      --sidebar-width: 280px;
+      --dash-bg: #f5f7fc;
+    }
+    body {
+      background-color: var(--dash-bg);
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--primary);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      z-index: 50;
+      transition: all 0.3s;
+    }
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 2rem;
+      width: calc(100% - var(--sidebar-width));
+    }
+    @media (max-width: 1024px) {
+      .sidebar { transform: translateX(-100%); }
+      .main-content { margin-left: 0; width: 100%; }
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+      transition: all 0.2s;
+      border-right: 4px solid transparent;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: white;
+      background: rgba(255,255,255,0.1);
+    }
+    .nav-item.active {
+      border-right-color: var(--accent);
+    }
+    .glass-widget {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px -4px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .stat-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .map-container {
+      height: 300px;
+      background: var(--gradient-sky);
+      border-radius: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .telemetry-row:last-child { border-bottom: none; }
+    
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      position: relative;
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 2px solid var(--success);
+      border-radius: 50%;
+      animation: pulse-ring 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="p-8 flex items-center gap-3">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-45deg); color: var(--accent);"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+      <span class="text-2xl font-bold tracking-tight">SkyKart AI</span>
+    </div>
+
+    <nav class="mt-8 flex-1">
+      <a href="#" class="nav-item active">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/></svg>
+        Overview
+      </a>
+      <a href="track.html" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Live Tracking
+      </a>
+      <a href="index.html" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Store
+      </a>
+      <a href="#" class="nav-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="p-6 mt-auto">
+      <div class="bg-white/10 rounded-xl p-4 flex items-center gap-3">
+        <img src="https://ui-avatars.com/api/?name=User&background=random" id="user-avatar" class="w-10 h-10 rounded-full border-2 border-accent">
+        <div class="overflow-hidden">
+          <p class="text-sm font-bold truncate" id="user-name">Loading...</p>
+          <button id="logout-btn" class="text-xs text-white/50 hover:text-white">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="flex justify-between items-center mb-10">
+      <div>
+        <h1 class="text-3xl font-bold text-foreground">Operations Center</h1>
+        <p class="text-muted-foreground mt-1">Global AI Drone Fleet Status: <span class="text-success font-semibold">Active</span></p>
+      </div>
+      <div class="flex gap-3">
+        <button class="button bg-white shadow-sm border border-border">Export Data</button>
+        <a href="send.html" class="button button-primary">Book New Flight</a>
+      </div>
+    </header>
+
+    <!-- Dash Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+      <!-- Left Column -->
+      <div class="xl:col-span-2 space-y-8">
+        <!-- Live Map Widget -->
+        <div class="glass-widget">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-lg font-bold">Active Mission Territory</h2>
+            <div class="flex items-center gap-2">
+              <span class="pulse-dot"></span>
+              <span class="text-xs font-bold text-success uppercase">Live Feed</span>
+            </div>
+          </div>
+          <div class="map-container">
+            <!-- Reuse drone tracking SVG style or simple placeholder -->
+            <svg viewBox="0 0 800 300" class="w-full h-full opacity-30">
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary mx-auto mb-3 animate-drone"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                <p class="font-bold text-primary">Drone Gamma-4 Inbound</p>
+                <p class="text-xs text-muted-foreground">ETA: 4m 12s • Altitude: 82m</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="glass-widget">
+          <h2 class="text-lg font-bold mb-6">Recent Deliveries</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="text-xs text-muted-foreground uppercase border-b border-border">
+                  <th class="pb-3">Order ID</th>
+                  <th class="pb-3">Destination</th>
+                  <th class="pb-3">Drone Unit</th>
+                  <th class="pb-3">Status</th>
+                  <th class="pb-3 text-right">Cost</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr class="border-b border-border">
+                  <td class="py-4 font-semibold">#SK-2041</td>
+                  <td class="py-4">71 Sector, Bangalore</td>
+                  <td class="py-4">Vulture-X9</td>
+                  <td class="py-4"><span class="stat-badge bg-success/10 text-success">Completed</span></td>
+                  <td class="py-4 text-right font-bold">₹1,420</td>
+                </tr>
+                <tr class="border-b border-border">
+                  <td class="py-4 font-semibold">#SK-2039</td>
+                  <td class="py-4">MG Road, Bangalore</td>
+                  <td class="py-4">Falcon-3</td>
+                  <td class="py-4"><span class="stat-badge bg-primary/10 text-primary">In Transit</span></td>
+                  <td class="py-4 text-right font-bold">₹450</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="space-y-8">
+        <!-- Telemetry Widget -->
+        <div class="glass-widget" style="background: var(--gradient-hero); color: white; border: none;">
+          <h2 class="text-lg font-bold mb-4">Real-time Telemetry</h2>
+          <div class="space-y-4">
+            <div class="telemetry-row" style="border-color: rgba(255,255,255,0.1);">
+              <span class="opacity-70">Fleet Energy</span>
+              <span class="font-bold">92.4%</span>
+            </div>
+            <div class="telemetry-row" style="border-color: rgba(255,255,255,0.1);">
+              <span class="opacity-70">Active Drones</span>
+              <span class="font-bold">18 / 24</span>
+            </div>
+            <div class="telemetry-row" style="border-color: rgba(255,255,255,0.1);">
+              <span class="opacity-70">Avg. Flight Speed</span>
+              <span class="font-bold">58 km/h</span>
+            </div>
+            <div class="telemetry-row" style="border-color: rgba(255,255,255,0.1);">
+              <span class="opacity-70">Signal Strength</span>
+              <span class="font-bold text-accent">99.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carbon Impact Widget -->
+        <div class="glass-widget">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center text-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C10 14.5 12 15 15 15"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold">Eco Savings</h3>
+              <p class="text-xs text-muted-foreground">Total Carbon Offset</p>
+            </div>
+          </div>
+          <p class="text-3xl font-bold text-foreground">124.5 kg</p>
+          <div class="mt-4 h-2 bg-muted rounded-full overflow-hidden">
+            <div class="h-full bg-success w-3/4"></div>
+          </div>
+          <p class="text-xs text-muted-foreground mt-2">75% of monthly goal reached</p>
+        </div>
+        
+        <!-- Promotions -->
+        <div class="glass-widget" style="background: var(--gradient-accent); color: white; border: none;">
+          <h3 class="font-bold">SkyKart Gold</h3>
+          <p class="text-xs opacity-80 mt-1">Unlimited free deliveries and priority lane access.</p>
+          <button class="w-full mt-4 bg-white text-accent font-bold py-2 rounded-lg text-sm">Upgrade Now</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="text/javascript" src="api.js"></script>
+  <script type="text/javascript" src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Redirect if not logged in
+      if (!isLoggedIn()) { window.location.href = 'login.html'; return; }
+
+      const user = getCurrentUser();
+      const nameEl   = document.getElementById('user-name');
+      const avatarEl = document.getElementById('user-avatar');
+      if (nameEl && user)   nameEl.textContent = user.firstName + ' ' + (user.lastName || '');
+      if (avatarEl && user) avatarEl.src = `https://ui-avatars.com/api/?name=${encodeURIComponent((user.firstName||'U')+'+'+(user.lastName||''))}&background=random&size=80`;
+
+      // Load real orders
+      try {
+        const orders = await apiGetOrders();
+        // Update stats
+        const statEls = document.querySelectorAll('.stat-value');
+        if (statEls[0]) statEls[0].textContent = orders.length;
+        const delivered = orders.filter(o => o.status === 'delivered').length;
+        if (statEls[1]) statEls[1].textContent = delivered;
+        const pending = orders.filter(o => !['delivered','cancelled'].includes(o.status)).length;
+        if (statEls[2]) statEls[2].textContent = pending;
+
+        // Fill orders table
+        const tbody = document.querySelector('tbody');
+        if (tbody && orders.length) {
+          tbody.innerHTML = orders.slice(0, 10).map(o => {
+            const statusColors = {
+              placed: 'background:#eef2ff;color:var(--primary)',
+              confirmed: 'background:#cffafe;color:#0e7490',
+              dispatched: 'background:#fef3c7;color:#92400e',
+              in_flight: 'background:#fef3c7;color:#92400e',
+              delivered: 'background:#dcfce7;color:var(--success)',
+              cancelled: 'background:#fee2e2;color:var(--destructive)',
+            };
+            const sc = statusColors[o.status] || '';
+            const total = o.total ? `₹${o.total.toLocaleString()}` : '—';
+            return `<tr>
+              <td class="py-4 font-mono text-sm">${o.orderId}</td>
+              <td class="py-4">${new Date(o.createdAt).toLocaleDateString('en-IN', {day:'2-digit',month:'short'})}</td>
+              <td class="py-4"><span class="stat-badge" style="${sc}">${o.status}</span></td>
+              <td class="py-4 text-right font-bold">${total}</td>
+            </tr>`;
+          }).join('');
+        }
+      } catch (err) {
+        console.warn('Could not load orders:', err.message);
+      }
+
+      document.getElementById('logout-btn').onclick = () => {
+        if (confirm('Sign out of SkyKart?')) apiLogout();
+      };
+    });
+  </script>
+</body>
+</html>

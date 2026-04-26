@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile — SkyKart AI</title>
+  <meta name="description" content="Manage your SkyKart profile and delivery preferences.">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    .profile-container {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+    }
+    .profile-card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .profile-header {
+      background: var(--gradient-hero);
+      height: 160px;
+      position: relative;
+    }
+    .avatar-section {
+      position: relative;
+      margin-top: -60px;
+      padding: 0 3rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 2.5rem;
+      border: 6px solid white;
+      background: white;
+      box-shadow: var(--shadow-elegant);
+      object-fit: cover;
+    }
+    .edit-avatar-btn {
+      position: absolute;
+      bottom: 5px;
+      right: calc(100% - 145px);
+      background: var(--primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid white;
+      cursor: pointer;
+    }
+    .profile-form {
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .form-col-span-2 {
+      grid-column: span 2;
+    }
+    @media (max-width: 640px) {
+      .profile-form { grid-template-columns: 1fr; }
+      .form-col-span-2 { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-primary text-primary-foreground shadow-elegant">
+    <div class="container flex items-center gap-3 py-3 md:gap-6">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" style="transform: rotate(-45deg);"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        <span class="hidden-mobile">SkyKart</span>
+      </a>
+      <div class="flex-1"></div>
+      <nav class="flex items-center gap-4 text-sm" id="main-nav">
+        <a href="index.html" class="hover-opacity-80">Home</a>
+        <a href="dashboard.html" class="hover-opacity-80">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-card">
+      <div class="profile-header"></div>
+      <div class="avatar-section">
+        <div style="position: relative;">
+          <img src="https://ui-avatars.com/api/?name=User&background=random" id="display-avatar" class="profile-avatar">
+          <label for="avatar-input" class="edit-avatar-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </label>
+          <input type="file" id="avatar-input" style="display: none;" accept="image/*">
+        </div>
+        <div class="mb-4">
+          <h1 class="text-2xl font-bold" id="display-name">Loading...</h1>
+          <p class="text-muted-foreground" id="display-email">loading...</p>
+        </div>
+      </div>
+
+      <form id="profile-form" class="profile-form">
+        <div class="form-group">
+          <label class="label">First Name</label>
+          <input type="text" id="first-name" class="input" placeholder="First Name">
+        </div>
+        <div class="form-group">
+          <label class="label">Last Name</label>
+          <input type="text" id="last-name" class="input" placeholder="Last Name">
+        </div>
+        <div class="form-group form-col-span-2">
+          <label class="label">Email Address</label>
+          <input type="email" id="email" class="input" placeholder="Email" disabled>
+          <p class="text-xs text-muted-foreground mt-1">Email cannot be changed for security reasons.</p>
+        </div>
+        <div class="form-group form-col-span-2">
+          <label class="label">Phone Number</label>
+          <input type="tel" id="phone" class="input" placeholder="Phone Number">
+        </div>
+        <div class="form-group form-col-span-2">
+          <label class="label">Bio</label>
+          <textarea id="bio" class="textarea" rows="3" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <div class="form-col-span-2 flex justify-end gap-3 pt-4" style="display: flex; justify-content: flex-end; gap: 1rem;">
+          <a href="dashboard.html" class="button bg-secondary text-foreground">Cancel</a>
+          <button type="submit" class="button button-primary px-8">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="text/javascript" src="api.js"></script>
+  <script type="text/javascript" src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Redirect if not logged in
+      if (!isLoggedIn()) { window.location.href = 'login.html'; return; }
+
+      const user = getCurrentUser();
+
+      // Pre-fill from cache
+      if (user) {
+        document.getElementById('display-name').textContent = user.firstName + ' ' + (user.lastName || '');
+        document.getElementById('display-email').textContent = user.email;
+        document.getElementById('first-name').value  = user.firstName || '';
+        document.getElementById('last-name').value   = user.lastName  || '';
+        document.getElementById('email').value       = user.email || '';
+        document.getElementById('phone').value       = user.phone || '';
+        const avatar = document.getElementById('display-avatar');
+        if (avatar) avatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.firstName + '+' + (user.lastName||''))}&size=200&background=random`;
+      }
+
+      // Fetch fresh data from API
+      try {
+        const fresh = await apiGetProfile();
+        document.getElementById('display-name').textContent = fresh.firstName + ' ' + (fresh.lastName || '');
+        document.getElementById('display-email').textContent = fresh.email;
+        document.getElementById('first-name').value  = fresh.firstName || '';
+        document.getElementById('last-name').value   = fresh.lastName  || '';
+        document.getElementById('phone').value       = fresh.phone || '';
+      } catch (_) {}
+
+      // Avatar preview
+      const avatarInput = document.getElementById('avatar-input');
+      if (avatarInput) {
+        avatarInput.onchange = (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => document.getElementById('display-avatar').src = ev.target.result;
+            reader.readAsDataURL(file);
+          }
+        };
+      }
+
+      // Profile form
+      document.getElementById('profile-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true; btn.textContent = 'Saving…';
+        try {
+          await apiUpdateProfile({
+            firstName: document.getElementById('first-name').value,
+            lastName:  document.getElementById('last-name').value,
+            phone:     document.getElementById('phone').value,
+          });
+          showToast('Profile updated successfully!');
+          btn.disabled = false; btn.textContent = 'Save Profile';
+          setTimeout(() => window.location.reload(), 1000);
+        } catch (err) {
+          showToast('Update failed: ' + err.message, 'error');
+          btn.disabled = false; btn.textContent = 'Save Profile';
+        }
+      };
+
+      // Logout btn
+      const logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) logoutBtn.onclick = () => { if (confirm('Sign out?')) apiLogout(); };
+    });
+  </script>
+</body>
+</html>

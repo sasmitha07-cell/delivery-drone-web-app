@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — SkyKart</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="min-h-screen bg-background">
+  <!-- Header (copied) -->
+  <header class="sticky top-0 z-40 bg-primary text-primary-foreground shadow-elegant">
+    <div class="container flex items-center gap-3 py-3 md:gap-6">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" style="transform: rotate(-45deg);"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        <span class="hidden-mobile">SkyKart</span>
+      </a>
+      <div class="flex-1" style="max-width: 42rem;">
+        <div class="search-bar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search for products, brands and more">
+        </div>
+      </div>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="send.html" class="hidden-mobile flex items-center gap-1 hover-opacity-80">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Send Parcel
+        </a>
+        <a href="track.html" class="hidden-mobile flex items-center gap-1 hover-opacity-80">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Track
+        </a>
+        <a href="cart.html" class="relative flex items-center gap-1 hover-opacity-80">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span id="cart-count" class="absolute rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center" style="top: -8px; right: -8px; height: 1.25rem; min-width: 1.25rem; padding: 0 4px; display: none;">0</span>
+        </a>
+        <a href="login.html" id="user-nav-link" class="flex items-center gap-1 hover-opacity-80">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="hidden-mobile" id="user-nav-text">Login</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container py-8" id="cart-container">
+    <h1 class="text-2xl font-bold mb-6">Shopping Cart</h1>
+    <div class="grid lg-grid-cols-send gap-8" id="cart-grid">
+      <div class="space-y-4" id="cart-items">
+        <!-- Cart items will be injected here -->
+      </div>
+      
+      <aside style="align-self: flex-start; position: sticky; top: 5rem;">
+        <div class="bg-card rounded-lg p-5 shadow-card">
+          <h3 class="font-semibold text-lg">Order Summary</h3>
+          <div class="mt-4 space-y-2 text-sm" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="flex justify-between">
+              <span class="text-muted-foreground">Subtotal</span>
+              <span id="summary-subtotal">₹0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted-foreground">Drone Delivery</span>
+              <span class="text-success font-medium">FREE</span>
+            </div>
+          </div>
+          <div class="my-4 h-px bg-border" style="height: 1px; background: var(--border); margin: 1rem 0;"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-lg font-semibold">Total</span>
+            <span class="text-2xl font-bold text-primary" id="summary-total">₹0</span>
+          </div>
+          <button id="checkout-btn" class="button button-primary w-full mt-6 button-lg">Place Order (Drone Delivery)</button>
+          <div class="mt-4 p-3 rounded-md bg-muted text-xs text-muted-foreground">
+            <p>⚡ Your items are ready for drone takeoff from our nearest hub.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    
+    <div id="empty-cart" style="display: none; text-align: center; padding: 4rem 0;">
+      <p class="text-lg text-muted-foreground mb-4">Your cart is empty</p>
+      <a href="index.html" class="button button-primary">Start Shopping</a>
+    </div>
+  </main>
+
+  <script type="text/javascript" src="api.js"></script>
+  <script type="text/javascript" src="app.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const itemsContainer = document.getElementById('cart-items');
+      const cartGrid = document.getElementById('cart-grid');
+      const emptyCart = document.getElementById('empty-cart');
+      
+      if (cart.items.length === 0) {
+        cartGrid.style.display = 'none';
+        emptyCart.style.display = 'block';
+        return;
+      }
+      
+      cartGrid.style.display = 'grid';
+      emptyCart.style.display = 'none';
+      
+      itemsContainer.innerHTML = cart.items.map(item => `
+        <div class="bg-card rounded-lg p-4 shadow-card flex gap-4">
+          <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-contain bg-secondary rounded">
+          <div class="flex-1">
+            <div class="flex justify-between items-start">
+              <h3 class="font-medium text-sm md:text-base">${item.name}</h3>
+              <button onclick="handleRemove('${item.id}')" class="text-muted-foreground hover:text-destructive">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+              </button>
+            </div>
+            <p class="text-xs text-muted-foreground mt-1">${item.brand}</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center gap-2 border rounded-md px-2 py-1">
+                <button onclick="updateQty('${item.id}', -1)" class="text-muted-foreground">-</button>
+                <span class="text-sm font-medium w-6 text-center">${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)" class="text-muted-foreground">+</button>
+              </div>
+              <p class="font-bold">₹${(item.price * item.qty).toLocaleString()}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      const subtotal = cart.items.reduce((s, i) => s + (i.price * i.qty), 0);
+      document.getElementById('summary-subtotal').textContent = `₹${subtotal.toLocaleString()}`;
+      document.getElementById('summary-total').textContent = `₹${subtotal.toLocaleString()}`;
+    }
+
+    window.updateQty = (id, delta) => {
+      const cart = getCart();
+      const item = cart.items.find(i => i.id === id);
+      if (item) { item.qty = Math.max(1, item.qty + delta); saveCart(cart); renderCart(); }
+    };
+
+    window.handleRemove = (id) => { removeFromCart(id); renderCart(); };
+
+    document.getElementById('checkout-btn').onclick = async () => {
+      const cart = getCart();
+      if (!cart.items.length) return;
+      
+      const btn = document.getElementById('checkout-btn');
+      btn.disabled = true;
+      btn.textContent = 'Processing…';
+
+      // Show checkout modal
+      const name = isLoggedIn() ? (getCurrentUser()?.firstName + ' ' + getCurrentUser()?.lastName) : '';
+      const address = prompt('Enter delivery address (or press OK for demo):') || '123 Demo Street, Chennai';
+
+      try {
+        const orderPayload = {
+          items: cart.items.map(i => ({
+            productId: i.id, name: i.name, brand: i.brand,
+            price: i.price, mrp: i.mrp, image: i.image, qty: i.qty
+          })),
+          deliveryAddress: {
+            name: name || 'Guest User',
+            phone: getCurrentUser()?.phone || '9999999999',
+            line1: address,
+            city: 'Chennai',
+            pincode: '600001'
+          },
+          paymentMethod: 'cod',
+          ...(isLoggedIn() ? {} : {
+            guestName: 'Guest User',
+            guestEmail: 'guest@skykart.app',
+            guestPhone: '9999999999'
+          })
+        };
+
+        const result = await apiPlaceOrder(orderPayload);
+        localStorage.setItem('drone-last-order-id', result.orderId);
+        saveCart({ items: [], orderId: result.orderId });
+        showToast('🚁 Order placed! Drone dispatching shortly…');
+        
+        setTimeout(() => { window.location.href = 'track.html'; }, 1500);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Place Order (Drone Delivery)';
+        showToast('Checkout failed: ' + err.message, 'error');
+      }
+    };
+
+    renderCart();
+  </script>
+</body>
+</html>
